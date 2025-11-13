@@ -36,3 +36,14 @@ build/
 .env.local
 .env.*.local
 
+### Database Files ###
+data/
+*.mv.db
+*.trace.db
+
+### Logs ###
+logs/
+*.log
+
+EXAM_STUDY_GUIDE.md
+EXAM_EXERCISE_PRACTICE.md

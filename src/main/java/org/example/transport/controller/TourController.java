@@ -1,5 +1,7 @@
 package org.example.transport.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.example.transport.dto.OptimizedTourResponseDTO;
 import org.example.transport.dto.TourDTO;
 import org.example.transport.enums.OptimizationAlgorithm;
@@ -17,6 +19,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/tours")
+@Tag(name = "Tours", description = "Tour and route optimization APIs")
 public class TourController {
 
     private final TourService tourService;
@@ -36,6 +39,7 @@ public class TourController {
     }
 
     @PostMapping
+    @Operation(summary = "Create tour", description = "Create a new delivery tour with vehicle and deliveries")
     public ResponseEntity<TourDTO> createTour(@RequestBody TourDTO tourDTO) {
         TourDTO created = tourService.createTour(tourDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
@@ -55,6 +59,7 @@ public class TourController {
     }
 
     @GetMapping("/{id}/optimize")
+    @Operation(summary = "Optimize tour route", description = "Optimize tour delivery sequence using AI, NEAREST_NEIGHBOR, or CLARKE_WRIGHT algorithms")
     public ResponseEntity<OptimizedTourResponseDTO> getOptimizedTour(
             @PathVariable Long id,
             @RequestParam OptimizationAlgorithm algorithm) {

@@ -1,5 +1,7 @@
 package org.example.transport.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.example.transport.dto.VehicleDTO;
 import org.example.transport.enums.VehicleType;
 import org.example.transport.service.VehicleService;
@@ -14,6 +16,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/vehicles")
+@Tag(name = "Vehicles", description = "Vehicle fleet management APIs")
 public class VehicleController {
 
     private final VehicleService vehicleService;
@@ -33,6 +36,7 @@ public class VehicleController {
     }
 
     @PostMapping
+    @Operation(summary = "Create vehicle", description = "Add a new vehicle to the fleet (VAN, TRUCK, or BIKE)")
     public ResponseEntity<VehicleDTO> createVehicle(@RequestBody VehicleDTO vehicleDTO) {
         VehicleDTO created = vehicleService.createVehicle(vehicleDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);

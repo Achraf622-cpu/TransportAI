@@ -13,7 +13,7 @@
     -->
 
     <!-- Changeset 1: Create warehouses table -->
-    <changeSet id="1-create-warehouses-table" author="transport-team">
+    <changeSet id="1-create-warehouses-table" author="Achraf Hanzaz">
         <comment>Create warehouses table for storing warehouse information</comment>
         <createTable tableName="warehouses">
             <column name="id" type="BIGINT" autoIncrement="true">
@@ -40,7 +40,7 @@
     </changeSet>
 
     <!-- Changeset 2: Create vehicles table -->
-    <changeSet id="2-create-vehicles-table" author="transport-team">
+    <changeSet id="2-create-vehicles-table" author="Achraf Hanzaz">
         <comment>Create vehicles table for storing vehicle information</comment>
         <createTable tableName="vehicles">
             <column name="id" type="BIGINT" autoIncrement="true">
@@ -66,7 +66,7 @@
     </changeSet>
 
     <!-- Changeset 3: Create tours table (V1 version) -->
-    <changeSet id="3-create-tours-table-v1" author="transport-team">
+    <changeSet id="3-create-tours-table-v1" author="Achraf Hanzaz">
         <comment>Create tours table for delivery routes</comment>
         <createTable tableName="tours">
             <column name="id" type="BIGINT" autoIncrement="true">
@@ -93,7 +93,7 @@
     </changeSet>
 
     <!-- Changeset 4: Create deliveries table (V1 version with address) -->
-    <changeSet id="4-create-deliveries-table-v1" author="transport-team">
+    <changeSet id="4-create-deliveries-table-v1" author="Achraf Hanzaz">
         <comment>Create deliveries table with direct address fields (V1 model)</comment>
         <createTable tableName="deliveries_v1_temp">
             <column name="id" type="BIGINT" autoIncrement="true">
@@ -129,7 +129,7 @@
     </changeSet>
 
     <!-- Changeset 5: Create indexes for better performance -->
-    <changeSet id="5-create-indexes-v1" author="transport-team">
+    <changeSet id="5-create-indexes-v1" author="Achraf Hanzaz">
         <comment>Create indexes on frequently queried columns</comment>
         <createIndex tableName="deliveries_v1_temp" indexName="idx_delivery_status">
             <column name="status"/>

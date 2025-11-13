@@ -12,6 +12,7 @@ import org.example.transport.exception.InvalidTourException;
 import org.example.transport.exception.ResourceNotFoundException;
 import org.example.transport.mapper.DeliveryMapper;
 import org.example.transport.mapper.TourMapper;
+import org.example.transport.optimizer.AIOptimizer;
 import org.example.transport.optimizer.ClarkeWrightOptimizer;
 import org.example.transport.optimizer.NearestNeighborOptimizer;
 import org.example.transport.optimizer.TourOptimizer;
@@ -42,19 +43,22 @@ public class TourService {
     private final DeliveryRepository deliveryRepository;
     private final NearestNeighborOptimizer nearestNeighborOptimizer;
     private final ClarkeWrightOptimizer clarkeWrightOptimizer;
+    private final AIOptimizer aiOptimizer;
 
     public TourService(TourRepository tourRepository,
                        VehicleRepository vehicleRepository,
                        WarehouseRepository warehouseRepository,
                        DeliveryRepository deliveryRepository,
                        NearestNeighborOptimizer nearestNeighborOptimizer,
-                       ClarkeWrightOptimizer clarkeWrightOptimizer) {
+                       ClarkeWrightOptimizer clarkeWrightOptimizer,
+                       AIOptimizer aiOptimizer) {
         this.tourRepository = tourRepository;
         this.vehicleRepository = vehicleRepository;
         this.warehouseRepository = warehouseRepository;
         this.deliveryRepository = deliveryRepository;
         this.nearestNeighborOptimizer = nearestNeighborOptimizer;
         this.clarkeWrightOptimizer = clarkeWrightOptimizer;
+        this.aiOptimizer = aiOptimizer;
     }
 
     public List<TourDTO> getAllTours() {
@@ -86,8 +90,18 @@ public class TourService {
         tour.setWarehouse(warehouse);
         tour.setOptimized(false);
 
+        // Add deliveries if provided
+        if (tourDTO.getDeliveryIds() != null && !tourDTO.getDeliveryIds().isEmpty()) {
+            logger.info("Adding {} deliveries to tour", tourDTO.getDeliveryIds().size());
+            for (Long deliveryId : tourDTO.getDeliveryIds()) {
+                Delivery delivery = deliveryRepository.findById(deliveryId)
+                        .orElseThrow(() -> new ResourceNotFoundException("Delivery", deliveryId));
+                tour.addDelivery(delivery);
+            }
+        }
+
         Tour saved = tourRepository.save(tour);
-        logger.info("Tour created with id: {}", saved.getId());
+        logger.info("Tour created with id: {} and {} deliveries", saved.getId(), saved.getDeliveries().size());
         return TourMapper.toDTO(saved);
     }
 
@@ -127,10 +141,23 @@ public class TourService {
             throw new InvalidTourException("Cannot optimize tour with no deliveries");
         }
 
+        // Clear existing sequence numbers to allow fresh optimization
+        tour.getDeliveries().forEach(delivery -> delivery.setSequenceInTour(null));
+
         // Select optimizer based on algorithm
-        TourOptimizer optimizer = algorithm == OptimizationAlgorithm.CLARKE_WRIGHT 
-                ? clarkeWrightOptimizer 
-                : nearestNeighborOptimizer;
+        TourOptimizer optimizer;
+        switch (algorithm) {
+            case AI:
+                optimizer = aiOptimizer;
+                break;
+            case CLARKE_WRIGHT:
+                optimizer = clarkeWrightOptimizer;
+                break;
+            case NEAREST_NEIGHBOR:
+            default:
+                optimizer = nearestNeighborOptimizer;
+                break;
+        }
 
         // Calculate optimal tour
         List<Delivery> optimizedDeliveries = optimizer.calculateOptimalTour(tour);

@@ -13,7 +13,7 @@
     -->
 
     <!-- Changeset 6: Create customers table -->
-    <changeSet id="6-create-customers-table" author="transport-team">
+    <changeSet id="6-create-customers-table" author="Achraf Hanzaz">
         <comment>WHO: Transport Team, WHAT: Create customers table, WHEN: 2025-11-04</comment>
         <createTable tableName="customers">
             <column name="id" type="BIGINT" autoIncrement="true">
@@ -42,7 +42,7 @@
     </changeSet>
 
     <!-- Changeset 7: Create new deliveries table with customer reference -->
-    <changeSet id="7-create-deliveries-table-v2" author="transport-team">
+    <changeSet id="7-create-deliveries-table-v2" author="Achraf Hanzaz">
         <comment>WHO: Transport Team, WHAT: Create new deliveries table with customer reference, WHEN: 2025-11-04</comment>
         <createTable tableName="deliveries">
             <column name="id" type="BIGINT" autoIncrement="true">
@@ -75,7 +75,7 @@
     </changeSet>
 
     <!-- Changeset 8: Add tour status and timing columns -->
-    <changeSet id="8-add-tour-status-columns" author="transport-team">
+    <changeSet id="8-add-tour-status-columns" author="Achraf Hanzaz">
         <comment>WHO: Transport Team, WHAT: Add status, start_time, completion_time to tours, WHEN: 2025-11-04</comment>
         <addColumn tableName="tours">
             <column name="status" type="VARCHAR(20)" defaultValue="PENDING">
@@ -92,7 +92,7 @@
     </changeSet>
 
     <!-- Changeset 9: Create delivery_history table -->
-    <changeSet id="9-create-delivery-history-table" author="transport-team">
+    <changeSet id="9-create-delivery-history-table" author="Achraf Hanzaz">
         <comment>WHO: Transport Team, WHAT: Create delivery_history table for AI analysis, WHEN: 2025-11-04</comment>
         <createTable tableName="delivery_history">
             <column name="id" type="BIGINT" autoIncrement="true">
@@ -142,7 +142,7 @@
     </changeSet>
 
     <!-- Changeset 10: Create indexes for V2 tables -->
-    <changeSet id="10-create-indexes-v2" author="transport-team">
+    <changeSet id="10-create-indexes-v2" author="Achraf Hanzaz">
         <comment>WHO: Transport Team, WHAT: Create indexes on V2 tables for performance, WHEN: 2025-11-04</comment>
         <createIndex tableName="deliveries" indexName="idx_delivery_customer_v2">
             <column name="customer_id"/>

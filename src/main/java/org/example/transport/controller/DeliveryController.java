@@ -1,5 +1,7 @@
 package org.example.transport.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.example.transport.dto.DeliveryDTO;
 import org.example.transport.enums.DeliveryStatus;
 import org.example.transport.service.DeliveryService;
@@ -14,6 +16,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/deliveries")
+@Tag(name = "Deliveries", description = "Delivery management APIs")
 public class DeliveryController {
 
     private final DeliveryService deliveryService;
@@ -33,6 +36,7 @@ public class DeliveryController {
     }
 
     @PostMapping
+    @Operation(summary = "Create delivery", description = "Create a new delivery for a customer")
     public ResponseEntity<DeliveryDTO> createDelivery(@RequestBody DeliveryDTO deliveryDTO) {
         DeliveryDTO created = deliveryService.createDelivery(deliveryDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
@@ -57,6 +61,7 @@ public class DeliveryController {
     }
 
     @GetMapping("/unassigned")
+    @Operation(summary = "Get unassigned deliveries", description = "Get all deliveries not yet assigned to a tour")
     public ResponseEntity<List<DeliveryDTO>> getUnassignedDeliveries() {
         return ResponseEntity.ok(deliveryService.getUnassignedDeliveries());
     }

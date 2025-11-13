@@ -1,10 +1,10 @@
 # Development Environment Configuration
-# Uses H2 in-memory database for rapid development
+# Uses H2 file-based database for persistent data during development
 
 spring:
-  # H2 Database Configuration
+  # H2 Database Configuration (File-based for data persistence)
   datasource:
-    url: jdbc:h2:mem:transportdb_dev
+    url: jdbc:h2:file:./data/transport_dev;DB_CLOSE_ON_EXIT=FALSE;AUTO_RECONNECT=TRUE
     driverClassName: org.h2.Driver
     username: sa
     password: 
@@ -32,10 +32,10 @@ spring:
   # Spring AI - Ollama Configuration (Local LLM)
   ai:
     ollama:
-      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      base-url: ${OLLAMA_BASE_URL}
       chat:
         enabled: true
-        model: ${OLLAMA_MODEL:tinyllama}
+        model: ${OLLAMA_MODEL}
         options:
           temperature: 0.7
           top-p: 0.9
@@ -58,9 +58,5 @@ logging:
 # Optimizer Configuration for DEV
 tour:
   optimizer:
-    algorithm: ${OPTIMIZER_ALGORITHM:NEAREST_NEIGHBOR}
+    algorithm: ${OPTIMIZER_ALGORITHM}
 
-# Development Notes
-# - H2 console available at: http://localhost:8080/h2-console
-# - Swagger UI at: http://localhost:8080/swagger-ui.html
-# - To use AI optimizer, ensure Ollama is running: ollama serve

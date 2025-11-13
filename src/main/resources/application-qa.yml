@@ -1,18 +1,24 @@
 # QA/Test Environment Configuration
-# Uses file-based H2 for testing in a QA environment
+# Uses PostgreSQL for realistic testing environment
 
 spring:
-  # Data Source - H2 File-based (QA environment)
-  # Using file-based H2 for persistent data during QA testing
+  # Data Source - PostgreSQL (QA environment)
+  # IMPORTANT: Set these via environment variables or .env file
   datasource:
-    url: jdbc:h2:file:./data/transport_qa;DB_CLOSE_ON_EXIT=FALSE;AUTO_RECONNECT=TRUE
-    username: sa
-    password:
-    driver-class-name: org.h2.Driver
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USER}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
   
   # JPA Configuration for QA
   jpa:
-    database-platform: org.hibernate.dialect.H2Dialect
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
       ddl-auto: none  # Liquibase manages schema
     show-sql: false
@@ -22,14 +28,12 @@ spring:
           batch_size: 20
         order_inserts: true
         order_updates: true
+        format_sql: true
   
-  # H2 Console - Enabled for QA monitoring
+  # H2 Console - Disabled for PostgreSQL
   h2:
     console:
-      enabled: true
-      path: /h2-console
-      settings:
-        web-allow-others: false
+      enabled: false
   
   # Liquibase
   liquibase:
@@ -40,10 +44,10 @@ spring:
   # Spring AI - Can use cloud-based LLM for QA
   ai:
     ollama:
-      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      base-url: ${OLLAMA_BASE_URL}
       chat:
-        enabled: ${AI_ENABLED:false}
-        model: ${OLLAMA_MODEL:tinyllama}
+        enabled: ${AI_ENABLED}
+        model: ${OLLAMA_MODEL}
         options:
           temperature: 0.5
           top-p: 0.8
@@ -69,10 +73,5 @@ logging:
 # Optimizer Configuration for QA
 tour:
   optimizer:
-    algorithm: ${OPTIMIZER_ALGORITHM:CLARKE_WRIGHT}
+    algorithm: ${OPTIMIZER_ALGORITHM}
 
-# QA Environment Notes
-# - Uses file-based H2 database: ./data/transport_qa.mv.db
-# - H2 Console: http://localhost:8080/h2-console (JDBC URL: jdbc:h2:file:./data/transport_qa)
-# - Swagger UI: http://localhost:8080/swagger-ui.html
-# - Data persists between restarts for QA testing

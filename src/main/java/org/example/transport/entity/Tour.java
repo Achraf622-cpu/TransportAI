@@ -46,7 +46,6 @@ public class Tour {
     private Warehouse warehouse;
 
     @OneToMany(mappedBy = "tour", cascade = CascadeType.ALL, orphanRemoval = true)
-    @OrderBy("sequenceInTour ASC")
     private List<Delivery> deliveries = new ArrayList<>();
 
     @Enumerated(EnumType.STRING)

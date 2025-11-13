@@ -14,7 +14,7 @@
     -->
 
     <!-- Changeset 11: Migrate V1 delivery addresses to customers -->
-    <changeSet id="11-migrate-deliveries-to-customers" author="transport-team">
+    <changeSet id="11-migrate-deliveries-to-customers" author="Achraf Hanzaz">
         <preConditions onFail="MARK_RAN">
             <tableExists tableName="deliveries_v1_temp"/>
         </preConditions>
@@ -36,7 +36,7 @@
     </changeSet>
 
     <!-- Changeset 12: Migrate V1 deliveries to V2 structure -->
-    <changeSet id="12-migrate-deliveries-data" author="transport-team">
+    <changeSet id="12-migrate-deliveries-data" author="Achraf Hanzaz">
         <preConditions onFail="MARK_RAN">
             <tableExists tableName="deliveries_v1_temp"/>
         </preConditions>
@@ -66,7 +66,7 @@
     </changeSet>
 
     <!-- Changeset 13: Drop V1 temporary table -->
-    <changeSet id="13-drop-v1-temp-table" author="transport-team">
+    <changeSet id="13-drop-v1-temp-table" author="Achraf Hanzaz">
         <preConditions onFail="MARK_RAN">
             <tableExists tableName="deliveries_v1_temp"/>
         </preConditions>

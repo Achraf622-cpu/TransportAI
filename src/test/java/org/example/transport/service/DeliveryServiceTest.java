@@ -4,7 +4,9 @@ import org.example.transport.dto.DeliveryDTO;
 import org.example.transport.entity.Delivery;
 import org.example.transport.enums.DeliveryStatus;
 import org.example.transport.exception.ResourceNotFoundException;
+import org.example.transport.repository.CustomerRepository;
 import org.example.transport.repository.DeliveryRepository;
+import org.example.transport.repository.TourRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,12 +29,18 @@ class DeliveryServiceTest {
 
     @Mock
     private DeliveryRepository deliveryRepository;
+    
+    @Mock
+    private CustomerRepository customerRepository;
+    
+    @Mock
+    private TourRepository tourRepository;
 
     private DeliveryService deliveryService;
 
     @BeforeEach
     void setUp() {
-        deliveryService = new DeliveryService(deliveryRepository);
+        deliveryService = new DeliveryService(deliveryRepository, customerRepository, tourRepository);
     }
 
     @Test

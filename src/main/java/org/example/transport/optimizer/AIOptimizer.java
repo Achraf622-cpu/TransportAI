@@ -12,7 +12,6 @@ import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import java.time.DayOfWeek;
@@ -25,7 +24,6 @@ import java.util.stream.Collectors;
  * V2.0 - Uses machine learning to analyze patterns and optimize routes
  */
 @Component
-@ConditionalOnProperty(name = "tour.optimizer.algorithm", havingValue = "AI")
 public class AIOptimizer implements TourOptimizer {
 
     private static final Logger logger = LoggerFactory.getLogger(AIOptimizer.class);
@@ -151,11 +149,11 @@ public class AIOptimizer implements TourOptimizer {
         
         // Optimization criteria
         prompt.append("## OPTIMIZATION CRITERIA (in order of priority)\n");
-        prompt.append("1. **Customer Time Preferences**: Respect preferred time slots when possible\n");
-        prompt.append("2. **Distance Minimization**: Reduce total travel distance\n");
-        prompt.append("3. **Historical Patterns**: Consider past delivery performance\n");
-        prompt.append("4. **Geographic Clustering**: Group nearby deliveries together\n");
-        prompt.append("5. **Time Windows**: Avoid delays based on historical data\n\n");
+        prompt.append("1. **Distance Minimization**: PRIMARY GOAL - Minimize total travel distance\n");
+        prompt.append("2. **Geographic Clustering**: Group nearby deliveries together\n");
+        prompt.append("3. **Customer Time Preferences**: Respect preferred time slots when possible (but prioritize distance)\n");
+        prompt.append("4. **Historical Patterns**: Consider past delivery performance as a tiebreaker\n");
+        prompt.append("5. **Efficiency**: Choose the route that saves the most fuel and time\n\n");
         
         // Output format
         prompt.append("## REQUIRED OUTPUT FORMAT\n");
